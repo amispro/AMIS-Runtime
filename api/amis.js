@@ -25,6 +25,7 @@ module.exports = {
 	nest_unlock:function(){addline(arguments.callee.name,arguments[0]);},
 	part_center:function(){addline(arguments.callee.name,arguments[0]);},
 	part_change_name:function(){addline(arguments.callee.name,arguments[0]);},
+	part_cut:function(){addline(arguments.callee.name,arguments[0]);},
 	part_delete:function(){addline(arguments.callee.name,arguments[0]);},
 	part_duplicate:function(){addline(arguments.callee.name,arguments[0]);},
 	part_group:function(){addline(arguments.callee.name,arguments[0]);},

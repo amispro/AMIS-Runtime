@@ -145,7 +145,7 @@
 <br/>
 <div>
 <p><strong>batch_unplaced</strong></p>
-<p>This action creates a new batch containing all parts that are currently outside the build area. Unsaved changes to the current batch will be lost.</p>
+<p>This action removes all parts currently placed in the build volume and keeps only the unplaced parts. This is typically used to create a follow-up batch containing parts that did not fit in a previous nesting operation.</p>
 <h3>Parameters</h3>
 <table>
 <tr><th>Name</th><th>Type</th><th>Description</th><th>Default</th></tr>
@@ -417,6 +417,33 @@
 <td>name</td>
 <td>string</td>
 <td>The new name to assign</td>
+<td><i>required</i></td>
+</tr>
+</table>
+</div>
+<br/>
+<div>
+<p><strong>part_cut</strong></p>
+<p>Cuts a part into two grouped pieces. The positive half moves 4 mm along the plane normal. The plane point and normal must be in part coordinate space (Part View coordinates, after the part transform and before instance transforms). The operation is undoable. Shells are combined with their meshes before cutting; cutting through meshes with per-triangle colors or textures is not supported.</p>
+<h3>Parameters</h3>
+<table>
+<tr><th>Name</th><th>Type</th><th>Description</th><th>Default</th></tr>
+<tr>
+<td>part_number</td>
+<td>string</td>
+<td>The part to cut</td>
+<td><i>required</i></td>
+</tr>
+<tr>
+<td>plane_point</td>
+<td>array of 3 numbers</td>
+<td>A finite point on the plane in part coordinate space, after the part transform and before instance transforms</td>
+<td><i>required</i></td>
+</tr>
+<tr>
+<td>plane_normal</td>
+<td>array of 3 numbers</td>
+<td>A finite, nonzero plane normal in part coordinate space, after the part transform and before instance transforms</td>
 <td><i>required</i></td>
 </tr>
 </table>
